@@ -29,6 +29,10 @@ export const CELEB: CelebrityDB = {
     { years: 1.5,  emoji: "🏗️", tr: "Eyfel Kulesi inşaatının yarısı (2.5 yıl toplam)", en: "half the construction of the Eiffel Tower" },
     { years: 3,    emoji: "🏙️", tr: "Burj Khalifa'nın inşa süresi", en: "the entire construction of the Burj Khalifa" },
   ],
+  eating: [
+    { years: 2, emoji: "📚", tr: "Üniversite eğitiminin yarısı", en: "half a university degree" },
+    { years: 4, emoji: "🎓", tr: "Dört yıllık üniversite eğitimi", en: "a four-year university degree" },
+  ],
   work: [
     { years: 3,  emoji: "📱", tr: "Apple'ın orijinal iPhone'u geliştirmesi (2004–07)", en: "Apple developing the original iPhone (2004–07)" },
     { years: 6,  emoji: "🚗", tr: "Tesla'nın kuruluşundan ilk Model S teslimatına", en: "Tesla from founding to first Model S delivery" },

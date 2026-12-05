@@ -27,7 +27,7 @@ export default function LifeSpent() {
 
   const [lang, setLang] = useState<Lang>("tr");
   const [step, setStep] = useState<"input" | "results">("input");
-  const [f, setF] = useState<FormData>({ age: "27", exp: "80", sl: "7", ph: "4", wk: "8", tl: "0.5", partnerH: "1" });
+  const [f, setF] = useState<FormData>({ age: "27", exp: "80", sl: "7", ph: "4", wk: "8", tl: "0.5", eat: "1.5", partnerH: "1" });
   const [showPartner, setShowPartner] = useState(false);
   const [stats, setStats] = useState<Stats | null>(null);
   const [cardUrl, setCardUrl] = useState<string | null>(null);
@@ -35,7 +35,7 @@ export default function LifeSpent() {
 
   const t = T[lang];
   const set = (k: keyof FormData) => (v: string) => setF((p) => ({ ...p, [k]: v }));
-  const totalH = [+f.sl, +f.ph, +f.wk, +f.tl].reduce((a, b) => a + b, 0);
+  const totalH = [+f.sl, +f.ph, +f.wk, +f.tl, +f.eat].reduce((a, b) => a + b, 0);
   const overLimit = totalH > 24;
   const valid = +f.age > 0 && +f.age < +f.exp && +f.exp <= 120 && !overLimit;
 
@@ -111,6 +111,7 @@ export default function LifeSpent() {
             <SliderInput label={t.fPhone} icon="📱" value={f.ph} onChange={set("ph")} min={0} max={16} step={0.5} color="#F5A623" hUnit={t.hUnit} />
             <SliderInput label={t.fWork} icon="💼" value={f.wk} onChange={set("wk")} min={0} max={16} step={0.5} color="#9B7CF5" hUnit={t.hUnit} />
             <SliderInput label={t.fToilet} icon="🚽" value={f.tl} onChange={set("tl")} min={0} max={4} step={0.25} color="#34D399" hUnit={t.hUnit} />
+            <SliderInput label={t.fEating} icon="🍽️" value={f.eat} onChange={set("eat")} min={0} max={6} step={0.25} color="#FB7185" hUnit={t.hUnit} />
 
             {/* Partner toggle */}
             <div style={{ marginTop: "6px" }}>
@@ -127,7 +128,7 @@ export default function LifeSpent() {
               )}
             </div>
 
-            <HourBar sl={+f.sl} ph={+f.ph} wk={+f.wk} tl={+f.tl} t={t} />
+            <HourBar sl={+f.sl} ph={+f.ph} wk={+f.wk} tl={+f.tl} eat={+f.eat} t={t} />
 
             {overLimit && (
               <div style={{ marginTop: "14px", padding: "10px 14px", background: "#F03D7112", border: "1px solid #F03D7128", borderRadius: "8px", color: "#F03D71", fontSize: "12px", fontFamily: "'Inter',sans-serif" }}>
@@ -210,6 +211,7 @@ export default function LifeSpent() {
             <ActCard icon="😴" name={t.fSleep} hpd={stats.sl} years={stats.sleepY} color="#5B9CF6" t={t} />
             <ActCard icon="💼" name={t.fWork} hpd={stats.wk} years={stats.workY} color="#9B7CF5" t={t} />
             <ActCard icon="🚽" name={t.fToilet} hpd={stats.tl} years={stats.toiletY} color="#34D399" t={t} />
+            <ActCard icon="🍽️" name={t.fEating} hpd={stats.eat} years={stats.eatingY} color="#FB7185" t={t} />
           </div>
         </div>
 
@@ -233,6 +235,7 @@ export default function LifeSpent() {
               ["#5B9CF6", t.satSleep(t.fmtY(stats.sleepY))],
               ["#9B7CF5", t.satWork(t.fmtY(stats.workY))],
               ["#34D399", t.satToilet(t.fmtY(stats.toiletY))],
+              ["#FB7185", t.satEating(t.fmtY(stats.eatingY))],
             ] as [string, string][]).map(([c, txt], i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                 <div style={{ width: "3px", height: "14px", background: c, borderRadius: "2px", flexShrink: 0 }} />

@@ -79,6 +79,7 @@ export async function generateCard(stats: Stats, lang: Lang): Promise<string> {
     { txt: t.satSleep(t.fmtY(stats.sleepY)), col: "#5B9CF6" },
     { txt: t.satWork(t.fmtY(stats.workY)),   col: "#9B7CF5" },
     { txt: t.satToilet(t.fmtY(stats.toiletY)), col: "#34D399" },
+    { txt: t.satEating(t.fmtY(stats.eatingY)), col: "#FB7185" },
   ];
   ctx.font = "400 27px 'Inter',Arial,sans-serif";
   cardItems.forEach((it, i) => {

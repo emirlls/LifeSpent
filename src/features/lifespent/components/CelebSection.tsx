@@ -7,6 +7,7 @@ export function CelebSection({ stats, lang, t }: { stats: Stats; lang: Lang; t: 
     { key: "sleep",  years: stats.sleepY,  color: "#5B9CF6", icon: "😴", label: t.celebSleep },
     { key: "work",   years: stats.workY,   color: "#9B7CF5", icon: "💼", label: t.celebWork  },
     { key: "toilet", years: stats.toiletY, color: "#34D399", icon: "🚽", label: t.celebToilet },
+    { key: "eating", years: stats.eatingY, color: "#FB7185", icon: "🍽️", label: t.celebEating },
   ];
   const rows: CelebRow[] = cats
     .map((c) => ({ ...c, celeb: findCeleb(c.years, c.key) }))

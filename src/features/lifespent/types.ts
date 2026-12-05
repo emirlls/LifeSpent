@@ -10,6 +10,7 @@ export interface Translation {
   fPhone: string;
   fWork: string;
   fToilet: string;
+  fEating: string;
   fPartner: string;
   fPartnerToggle: string;
   hUnit: string;
@@ -39,6 +40,7 @@ export interface Translation {
   celebSleep: string;
   celebWork: string;
   celebToilet: string;
+  celebEating: string;
   celebYrs: (y: number) => string;
   celebMore: (d: string) => string;
   satTitle: string;
@@ -47,6 +49,7 @@ export interface Translation {
   satSleep: (v: string) => string;
   satWork: (v: string) => string;
   satToilet: (v: string) => string;
+  satEating: (v: string) => string;
   partnerTitle: string;
   partnerBig: string;
   partnerPct: (p: number) => string;
@@ -82,6 +85,7 @@ export interface CelebrityDB {
   phone: CelebrityRef[];
   sleep: CelebrityRef[];
   toilet: CelebrityRef[];
+  eating: CelebrityRef[];
   work: CelebrityRef[];
   [key: string]: CelebrityRef[];
 }
@@ -93,6 +97,7 @@ export interface FormData {
   ph: string;
   wk: string;
   tl: string;
+  eat: string;
   partnerH: string;
 }
 
@@ -110,11 +115,13 @@ export interface Stats {
   phoneY: number;
   workY: number;
   toiletY: number;
+  eatingY: number;
   phoneTH: number;
   sl: number;
   ph: number;
   wk: number;
   tl: number;
+  eat: number;
   partnerY: number;
   partnerSat: number;
   partnerMeals: number;

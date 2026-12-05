@@ -1,13 +1,14 @@
 import type { Translation } from "../types";
 
-export function HourBar({ sl, ph, wk, tl, t }: { sl: number; ph: number; wk: number; tl: number; t: Translation }) {
+export function HourBar({ sl, ph, wk, tl, eat, t }: { sl: number; ph: number; wk: number; tl: number; eat: number; t: Translation }) {
   const total = 24;
-  const free = Math.max(0, total - sl - ph - wk - tl);
+  const free = Math.max(0, total - sl - ph - wk - tl - eat);
   const segs = [
     { pct: (sl / total) * 100, color: "#5B9CF6", label: `${t.fSleep} ${sl}${t.hUnit}` },
     { pct: (wk / total) * 100, color: "#9B7CF5", label: `${t.fWork} ${wk}${t.hUnit}` },
     { pct: (ph / total) * 100, color: "#F5A623", label: `${t.fPhone} ${ph}${t.hUnit}` },
     { pct: (tl / total) * 100, color: "#34D399", label: `${t.fToilet} ${tl}${t.hUnit}` },
+    { pct: (eat / total) * 100, color: "#FB7185", label: `${t.fEating} ${eat}${t.hUnit}` },
   ];
   return (
     <div style={{ marginTop: "20px" }}>

@@ -9,6 +9,7 @@ export function computeStats(f: FormData, usePartner: boolean): Stats {
   const ph = +f.ph;
   const wk = +f.wk;
   const tl = +f.tl;
+  const eat = +f.eat;
   const pH = usePartner ? +(f.partnerH || 0) : 0;
   const dL = age * 365.25;
   const rD = (exp - age) * 365.25;
@@ -27,8 +28,9 @@ export function computeStats(f: FormData, usePartner: boolean): Stats {
     phoneY: toY(ph, rD),
     workY: toY(wk, rD),
     toiletY: toY(tl, rD),
+    eatingY: toY(eat, rD),
     phoneTH: ph * rD,
-    sl, ph, wk, tl,
+    sl, ph, wk, tl, eat,
     partnerY,
     partnerSat: pH > 0 ? Math.floor(partnerY * 52) : 0,
     partnerMeals: pH > 0 ? Math.floor(partnerY * 365 * 1.5) : 0,
