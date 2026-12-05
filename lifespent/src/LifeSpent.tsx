@@ -16,6 +16,7 @@ interface Translation {
   fPhone: string;
   fWork: string;
   fToilet: string;
+  fEating: string;
   fPartner: string;
   fPartnerToggle: string;
   hUnit: string;
@@ -45,6 +46,7 @@ interface Translation {
   celebSleep: string;
   celebWork: string;
   celebToilet: string;
+  celebEating: string;
   celebYrs: (y: number) => string;
   celebMore: (d: string) => string;
   satTitle: string;
@@ -53,6 +55,7 @@ interface Translation {
   satSleep: (v: string) => string;
   satWork: (v: string) => string;
   satToilet: (v: string) => string;
+  satEating: (v: string) => string;
   partnerTitle: string;
   partnerBig: string;
   partnerPct: (p: number) => string;
@@ -88,6 +91,7 @@ interface CelebrityDB {
   phone: CelebrityRef[];
   sleep: CelebrityRef[];
   toilet: CelebrityRef[];
+  eating: CelebrityRef[];
   work: CelebrityRef[];
   [key: string]: CelebrityRef[];
 }
@@ -99,6 +103,7 @@ interface FormData {
   ph: string;
   wk: string;
   tl: string;
+  eat: string;
   partnerH: string;
 }
 
@@ -116,11 +121,13 @@ interface Stats {
   phoneY: number;
   workY: number;
   toiletY: number;
+  eatingY: number;
   phoneTH: number;
   sl: number;
   ph: number;
   wk: number;
   tl: number;
+  eat: number;
   partnerY: number;
   partnerSat: number;
   partnerMeals: number;
@@ -159,6 +166,7 @@ const T: Record<Lang, Translation> = {
     fPhone: "Telefon kullanımı",
     fWork: "Çalışma",
     fToilet: "Tuvalet",
+    fEating: "Yemek yeme",
     fPartner: "Partnerinle günlük süre",
     fPartnerToggle: "💕 Partner süresini ekle",
     hUnit: "s",
@@ -188,6 +196,7 @@ const T: Record<Lang, Translation> = {
     celebSleep: "Uyku",
     celebWork: "Çalışma",
     celebToilet: "Tuvalet",
+    celebEating: "Yemek yeme",
     celebYrs: (y) => `${y} yıl`,
     celebMore: (d) => `+${d} daha`,
     satTitle: "HAYAT GERÇEĞİ",
@@ -196,6 +205,7 @@ const T: Record<Lang, Translation> = {
     satSleep: (v) => `😴 ${v} uykuda geçireceksin`,
     satWork: (v) => `💼 ${v} çalışarak geçireceksin`,
     satToilet: (v) => `🚽 ${v} tuvalette geçireceksin`,
+    satEating: (v) => `🍽️ ${v} yemek yiyerek geçireceksin`,
     partnerTitle: "💕 PARTNERİNLE ZAMAN",
     partnerBig: "birlikte geçireceksiniz",
     partnerPct: (p) => `Bu, kalan hayatının %${Math.round(p)}'si`,
@@ -239,6 +249,7 @@ const T: Record<Lang, Translation> = {
     fPhone: "Phone usage",
     fWork: "Work",
     fToilet: "Bathroom",
+    fEating: "Eating",
     fPartner: "Daily time with partner",
     fPartnerToggle: "💕 Add partner time",
     hUnit: "h",
@@ -268,6 +279,7 @@ const T: Record<Lang, Translation> = {
     celebSleep: "Sleep",
     celebWork: "Work",
     celebToilet: "Bathroom",
+    celebEating: "Eating",
     celebYrs: (y) => `${y} yrs`,
     celebMore: (d) => `+${d} longer`,
     satTitle: "LIFE REALITY CHECK",
@@ -276,6 +288,7 @@ const T: Record<Lang, Translation> = {
     satSleep: (v) => `😴 ${v} asleep`,
     satWork: (v) => `💼 ${v} working`,
     satToilet: (v) => `🚽 ${v} in the bathroom`,
+    satEating: (v) => `🍽️ ${v} eating`,
     partnerTitle: "💕 TIME WITH YOUR PARTNER",
     partnerBig: "together with your partner",
     partnerPct: (p) => `That's ${Math.round(p)}% of your remaining life`,
@@ -343,6 +356,10 @@ const CELEB: CelebrityDB = {
     { years: 1.5,  emoji: "🏗️", tr: "Eyfel Kulesi inşaatının yarısı (2.5 yıl toplam)", en: "half the construction of the Eiffel Tower" },
     { years: 3,    emoji: "🏙️", tr: "Burj Khalifa'nın inşa süresi", en: "the entire construction of the Burj Khalifa" },
   ],
+  eating: [
+    { years: 2, emoji: "📚", tr: "Üniversite eğitiminin yarısı", en: "half a university degree" },
+    { years: 4, emoji: "🎓", tr: "Dört yıllık üniversite eğitimi", en: "a four-year university degree" },
+  ],
   work: [
     { years: 3,  emoji: "📱", tr: "Apple'ın orijinal iPhone'u geliştirmesi (2004–07)", en: "Apple developing the original iPhone (2004–07)" },
     { years: 6,  emoji: "🚗", tr: "Tesla'nın kuruluşundan ilk Model S teslimatına", en: "Tesla from founding to first Model S delivery" },
@@ -376,6 +393,7 @@ function computeStats(f: FormData, usePartner: boolean): Stats {
   const ph = +f.ph;
   const wk = +f.wk;
   const tl = +f.tl;
+  const eat = +f.eat;
   const pH = usePartner ? +(f.partnerH || 0) : 0;
   const dL = age * 365.25;
   const rD = (exp - age) * 365.25;
@@ -394,8 +412,9 @@ function computeStats(f: FormData, usePartner: boolean): Stats {
     phoneY: toY(ph, rD),
     workY: toY(wk, rD),
     toiletY: toY(tl, rD),
+    eatingY: toY(eat, rD),
     phoneTH: ph * rD,
-    sl, ph, wk, tl,
+    sl, ph, wk, tl, eat,
     partnerY,
     partnerSat: pH > 0 ? Math.floor(partnerY * 52) : 0,
     partnerMeals: pH > 0 ? Math.floor(partnerY * 365 * 1.5) : 0,
@@ -502,6 +521,7 @@ async function generateCard(stats: Stats, lang: Lang): Promise<string> {
     { txt: t.satSleep(t.fmtY(stats.sleepY)), col: "#5B9CF6" },
     { txt: t.satWork(t.fmtY(stats.workY)),   col: "#9B7CF5" },
     { txt: t.satToilet(t.fmtY(stats.toiletY)), col: "#34D399" },
+    { txt: t.satEating(t.fmtY(stats.eatingY)), col: "#FB7185" },
   ];
   ctx.font = "400 27px 'Inter',Arial,sans-serif";
   cardItems.forEach((it, i) => {
@@ -690,6 +710,7 @@ function CelebSection({ stats, lang, t }: { stats: Stats; lang: Lang; t: Transla
     { key: "sleep",  years: stats.sleepY,  color: "#5B9CF6", icon: "😴", label: t.celebSleep },
     { key: "work",   years: stats.workY,   color: "#9B7CF5", icon: "💼", label: t.celebWork  },
     { key: "toilet", years: stats.toiletY, color: "#34D399", icon: "🚽", label: t.celebToilet },
+    { key: "eating", years: stats.eatingY, color: "#FB7185", icon: "🍽️", label: t.celebEating },
   ];
   const rows: CelebRow[] = cats
     .map((c) => ({ ...c, celeb: findCeleb(c.years, c.key) }))
@@ -801,14 +822,15 @@ function SliderInput({ label, icon, value, onChange, min, max, step, color, hUni
   );
 }
 
-function HourBar({ sl, ph, wk, tl, t }: { sl: number; ph: number; wk: number; tl: number; t: Translation }) {
+function HourBar({ sl, ph, wk, tl, eat, t }: { sl: number; ph: number; wk: number; tl: number; eat: number; t: Translation }) {
   const total = 24;
-  const free = Math.max(0, total - sl - ph - wk - tl);
+  const free = Math.max(0, total - sl - ph - wk - tl - eat);
   const segs = [
     { pct: (sl / total) * 100, color: "#5B9CF6", label: `${t.fSleep} ${sl}${t.hUnit}` },
     { pct: (wk / total) * 100, color: "#9B7CF5", label: `${t.fWork} ${wk}${t.hUnit}` },
     { pct: (ph / total) * 100, color: "#F5A623", label: `${t.fPhone} ${ph}${t.hUnit}` },
     { pct: (tl / total) * 100, color: "#34D399", label: `${t.fToilet} ${tl}${t.hUnit}` },
+    { pct: (eat / total) * 100, color: "#FB7185", label: `${t.fEating} ${eat}${t.hUnit}` },
   ];
   return (
     <div style={{ marginTop: "20px" }}>
@@ -858,7 +880,7 @@ export default function LifeSpent() {
 
   const [lang, setLang] = useState<Lang>("tr");
   const [step, setStep] = useState<"input" | "results">("input");
-  const [f, setF] = useState<FormData>({ age: "27", exp: "80", sl: "7", ph: "4", wk: "8", tl: "0.5", partnerH: "1" });
+  const [f, setF] = useState<FormData>({ age: "27", exp: "80", sl: "7", ph: "4", wk: "8", tl: "0.5", eat: "1.5", partnerH: "1" });
   const [showPartner, setShowPartner] = useState(false);
   const [stats, setStats] = useState<Stats | null>(null);
   const [cardUrl, setCardUrl] = useState<string | null>(null);
@@ -866,7 +888,7 @@ export default function LifeSpent() {
 
   const t = T[lang];
   const set = (k: keyof FormData) => (v: string) => setF((p) => ({ ...p, [k]: v }));
-  const totalH = [+f.sl, +f.ph, +f.wk, +f.tl].reduce((a, b) => a + b, 0);
+  const totalH = [+f.sl, +f.ph, +f.wk, +f.tl, +f.eat].reduce((a, b) => a + b, 0);
   const overLimit = totalH > 24;
   const valid = +f.age > 0 && +f.age < +f.exp && +f.exp <= 120 && !overLimit;
 
@@ -942,6 +964,7 @@ export default function LifeSpent() {
             <SliderInput label={t.fPhone}  icon="📱" value={f.ph} onChange={set("ph")} min={0} max={16} step={0.5}  color="#F5A623" hUnit={t.hUnit} />
             <SliderInput label={t.fWork}   icon="💼" value={f.wk} onChange={set("wk")} min={0} max={16} step={0.5}  color="#9B7CF5" hUnit={t.hUnit} />
             <SliderInput label={t.fToilet} icon="🚽" value={f.tl} onChange={set("tl")} min={0} max={4}  step={0.25} color="#34D399" hUnit={t.hUnit} />
+            <SliderInput label={t.fEating} icon="🍽️" value={f.eat} onChange={set("eat")} min={0} max={6} step={0.25} color="#FB7185" hUnit={t.hUnit} />
 
             {/* Partner toggle */}
             <div style={{ marginTop: "6px" }}>
@@ -958,7 +981,7 @@ export default function LifeSpent() {
               )}
             </div>
 
-            <HourBar sl={+f.sl} ph={+f.ph} wk={+f.wk} tl={+f.tl} t={t} />
+            <HourBar sl={+f.sl} ph={+f.ph} wk={+f.wk} tl={+f.tl} eat={+f.eat} t={t} />
 
             {overLimit && (
               <div style={{ marginTop: "14px", padding: "10px 14px", background: "#F03D7112", border: "1px solid #F03D7128", borderRadius: "8px", color: "#F03D71", fontSize: "12px", fontFamily: "'Inter',sans-serif" }}>
@@ -1041,6 +1064,7 @@ export default function LifeSpent() {
             <ActCard icon="😴" name={t.fSleep}  hpd={stats.sl} years={stats.sleepY}  color="#5B9CF6" t={t} />
             <ActCard icon="💼" name={t.fWork}   hpd={stats.wk} years={stats.workY}   color="#9B7CF5" t={t} />
             <ActCard icon="🚽" name={t.fToilet} hpd={stats.tl} years={stats.toiletY} color="#34D399" t={t} />
+            <ActCard icon="🍽️" name={t.fEating} hpd={stats.eat} years={stats.eatingY} color="#FB7185" t={t} />
           </div>
         </div>
 
@@ -1064,6 +1088,7 @@ export default function LifeSpent() {
               ["#5B9CF6", t.satSleep(t.fmtY(stats.sleepY))],
               ["#9B7CF5", t.satWork(t.fmtY(stats.workY))],
               ["#34D399", t.satToilet(t.fmtY(stats.toiletY))],
+              ["#FB7185", t.satEating(t.fmtY(stats.eatingY))],
             ] as [string, string][]).map(([c, txt], i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                 <div style={{ width: "3px", height: "14px", background: c, borderRadius: "2px", flexShrink: 0 }} />
